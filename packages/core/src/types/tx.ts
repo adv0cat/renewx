@@ -8,8 +8,10 @@ export interface ReadOnlyTxState<State> {
   unsafe(): State;
 }
 
-export interface TxState<State, TagType extends WritableTag>
-  extends ReadOnlyTxState<State> {
+export interface TxState<
+  State,
+  TagType extends WritableTag,
+> extends ReadOnlyTxState<State> {
   set(v: ActionFnReturn<State, TagType>): void;
 }
 

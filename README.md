@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/%40renewx/core)](https://www.npmjs.com/package/@renewx/core)
 [![downloads](https://img.shields.io/npm/dw/%40renewx/core)](https://www.npmjs.com/package/@renewx/core)
-[![bundle size](https://img.shields.io/bundlejs/size/%40renewx/core?exports=store%2Caction%2Cadapter%2Cwatch&label=bundlejs%20(gzip))](https://github.com/adv0cat/renewx)
+[![bundle size](<https://img.shields.io/bundlejs/size/%40renewx/core?exports=store%2Caction%2Cadapter%2Cwatch&label=bundlejs%20(gzip)>)](https://github.com/adv0cat/renewx)
 ![npm type definitions](https://img.shields.io/npm/types/%40renewx%2Fcore)
 ![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg)
 
@@ -556,8 +556,12 @@ import { cleaner } from "@renewx/core";
 const resourceCleaner = cleaner();
 
 // Adding disposables
-const unsubscribe1 = resourceCleaner.add(() => console.log("Resource 1 cleaned"));
-const unsubscribe2 = resourceCleaner.add(() => console.log("Resource 2 cleaned"));
+const unsubscribe1 = resourceCleaner.add(() =>
+  console.log("Resource 1 cleaned"),
+);
+const unsubscribe2 = resourceCleaner.add(() =>
+  console.log("Resource 2 cleaned"),
+);
 
 // Removing a specific disposable
 resourceCleaner.remove(unsubscribe1);
@@ -567,6 +571,7 @@ resourceCleaner.off();
 ```
 
 The `cleaner` function accepts any number of disposable items. A disposable can be:
+
 - An object with an `off` method
 - A function that performs cleanup when called
 - `undefined` or `null` (which are ignored)
@@ -585,7 +590,7 @@ const appCleaner = cleaner();
 
 appCleaner.add(
   watch(userStore, (user) => console.log("User updated:", user)),
-  watch(taskStore, (tasks) => console.log("Tasks updated:", tasks))
+  watch(taskStore, (tasks) => console.log("Tasks updated:", tasks)),
 );
 
 // Later, when you want to clean up all watchers:

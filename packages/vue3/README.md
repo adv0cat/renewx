@@ -28,19 +28,19 @@ Subscribe to store changes and use reactive store state
 > it's important to pass `true` as the second parameter in `useStore`.
 >
 > > This indicates that upon exiting the `scope`, not only will
-> the change listener be cleared, but `store.off()` will also be invoked,
-> ensuring proper cleanup.
+> > the change listener be cleared, but `store.off()` will also be invoked,
+> > ensuring proper cleanup.
 
 ```vue
 <script setup lang="ts">
-  import { store } from "@renewx/core";
-  import { useStore } from "@renewx/vue3";
-  import { title } from "../stores/title";
-  import { user } from "../stores/user";
+import { store } from "@renewx/core";
+import { useStore } from "@renewx/vue3";
+import { title } from "../stores/title";
+import { user } from "../stores/user";
 
-  const $title = useStore(title);
-  const $user = useStore(user);
-  const $isShow = useStore(store(false, "IS-SHOW"), { withOff: true });
+const $title = useStore(title);
+const $user = useStore(user);
+const $isShow = useStore(store(false, "IS-SHOW"), { withOff: true });
 </script>
 
 <template>

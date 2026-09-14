@@ -16,5 +16,6 @@ export type ActionFnJoinReturn<Stores extends Record<string, AnyStore>> =
   | Partial<Pick<OnlyActionStores<Stores>, KeysOfActionStores<Stores>>>
   | undefined;
 
-export interface JoinStore<Stores extends Record<string, AnyStore>>
-  extends ActionStore<JoinState<Stores>, JoinTag> {}
+export interface JoinStore<
+  Stores extends Record<string, AnyStore>,
+> extends ActionStore<JoinState<Stores>, JoinTag> {}

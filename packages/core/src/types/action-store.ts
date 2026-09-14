@@ -14,8 +14,10 @@ export type OnlyActionStores<Stores extends Record<string, AnyStore>> = {
 export type KeysOfActionStores<Stores extends Record<string, AnyStore>> =
   KeysOfObject<OnlyActionStores<Stores>>;
 
-export interface ActionStore<State, TagType extends WritableTag>
-  extends ReadOnlyStore<State, TagType> {
+export interface ActionStore<
+  State,
+  TagType extends WritableTag,
+> extends ReadOnlyStore<State, TagType> {
   readonly readOnly: ReadOnlyStore<State, ToReadOnly<TagType>>;
   validator(fn: Validator<State>): Unsubscribe;
   isValid(oldState: Freeze<State>, newState: Freeze<State>): IsValid;

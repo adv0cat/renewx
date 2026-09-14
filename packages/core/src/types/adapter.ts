@@ -46,5 +46,7 @@ export interface Adapter {
   ): AdapterStore<ToState>;
 }
 
-export interface AdapterStore<ToState>
-  extends ReadOnlyStore<ToState, AdapterTag> {}
+export interface AdapterStore<ToState> extends ReadOnlyStore<
+  ToState,
+  AdapterTag
+> {}

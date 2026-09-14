@@ -4,8 +4,10 @@ import type { Freeze } from "./freeze";
 import type { AnyStoreName } from "./name";
 import type { Off } from "./cleaner";
 
-export interface ReadOnlyStore<State, TagType extends AnyTag = ReadableTag>
-  extends Off {
+export interface ReadOnlyStore<
+  State,
+  TagType extends AnyTag = ReadableTag,
+> extends Off {
   id: StoreID;
   get(): Freeze<State>;
   unsafe(): State;
