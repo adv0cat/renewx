@@ -1,65 +1,16 @@
 name: Build and Publish @renewx/core
+
 on:
   workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - name: NPM install
-        run: npm ci
-
-      - name: Test NPM package
-        run: npm test
-
-      - name: Build NPM package
-        run: npm run build
-
-      - name: Copy LICENSE
-        run: cp LICENSE packages/core/LICENSE
-
-      - name: Save package artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: core-package-artifacts
-          path: |
-            packages/core/dist/index.*
-            packages/core/dist/src
-            packages/core/package.json
-            packages/core/LICENSE
-            packages/core/README.md
-
   publish:
-    needs: build
-    runs-on: ubuntu-latest
-
-    permissions:
-      contents: read
-      id-token: write
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          registry-url: https://registry.npmjs.org/
-
-      - name: Download build artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: core-package-artifacts
-
-      - name: Publish NPM package
-        run: npm publish --provenance --access=public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN_PUBLIC }}
+    uses: ./.github/workflows/publish-package.yml
+    with:
+      package: core
+    secrets:
+      npm-token: ${{ secrets.NPM_TOKEN_PUBLIC }}

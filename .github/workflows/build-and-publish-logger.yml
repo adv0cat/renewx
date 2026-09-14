@@ -1,65 +1,16 @@
 name: Build and Publish @renewx/logger
+
 on:
   workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - name: NPM install
-        run: npm ci
-
-      - name: Test NPM package
-        run: npm test
-
-      - name: Build NPM package
-        run: npm run build
-
-      - name: Copy LICENSE
-        run: cp LICENSE packages/logger/LICENSE
-
-      - name: Save package artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: logger-package-artifacts
-          path: |
-            packages/logger/dist/index.*
-            packages/logger/dist/src
-            packages/logger/package.json
-            packages/logger/LICENSE
-            packages/logger/README.md
-
   publish:
-    needs: build
-    runs-on: ubuntu-latest
-
-    permissions:
-      contents: read
-      id-token: write
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          registry-url: https://registry.npmjs.org/
-
-      - name: Download build artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: logger-package-artifacts
-
-      - name: Publish NPM package
-        run: npm publish --provenance --access=public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN_PUBLIC }}
+    uses: ./.github/workflows/publish-package.yml
+    with:
+      package: logger
+    secrets:
+      npm-token: ${{ secrets.NPM_TOKEN_PUBLIC }}

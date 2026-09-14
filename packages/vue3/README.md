@@ -25,7 +25,7 @@ Subscribe to store changes and use reactive store state
 > ⚠️ But remember that `useStore` returns `ShallowRef<Freeze<T>>`
 
 > ⚠️ If you're utilizing dynamically created `store` or `adapter`,
-> it's important to pass `true` as the second parameter in `useStore`.
+> pass `{ withOff: true }` as the second parameter in `useStore`.
 >
 > > This indicates that upon exiting the `scope`, not only will
 > > the change listener be cleared, but `store.off()` will also be invoked,
