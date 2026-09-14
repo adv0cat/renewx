@@ -30,6 +30,12 @@ export default defineConfig({
       include: ["packages/*/src/**/*.ts"],
       exclude: ["**/types/**", "packages/core/src/join.ts"],
       reporter: ["text", "html", "lcov"],
+      thresholds: {
+        statements: 90,
+        branches: 80,
+        functions: 80,
+        lines: 90,
+      },
     },
   },
 });

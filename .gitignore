@@ -6,3 +6,4 @@ coverage
 .vitest
 *.tgz
 packages/*/LICENSE
+artifacts
