@@ -5,19 +5,26 @@
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
   "private": false,
   "sideEffects": false,
   "scripts": {
-    "test": "vitest run",
-    "build": "rm -rf dist; npm run build:lib -- --analyze=verbose; tsc --emitDeclarationOnly",
-    "build:lib": "esbuild ./index.ts --bundle --external:@renewx/core --platform=neutral --outdir=dist --target=es2015 --minify --tree-shaking=true --sourcemap=external --format=esm"
+    "test": "npm --prefix ../.. run test:logger",
+    "build": "tsdown --config ../../tsdown.config.ts"
   },
   "peerDependencies": {
     "@renewx/core": ">=0.2.0"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/adv0cat/renewx.git"
+    "url": "git+https://github.com/adv0cat/renewx.git",
+    "directory": "packages/logger"
   },
   "keywords": [
     "store",
@@ -34,7 +41,7 @@
   },
   "homepage": "https://github.com/adv0cat/renewx#readme",
   "files": [
-    "./dist/index.*",
-    "./dist/src"
+    "dist",
+    "LICENSE"
   ]
 }

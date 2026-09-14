@@ -1,18 +1,35 @@
-import { defineConfig, configDefaults } from "vitest/config";
-import { join } from "path";
+import { defineConfig } from "vitest/config";
+import { fileURLToPath } from "node:url";
 
 export default defineConfig({
+  root: import.meta.dirname,
   resolve: {
     alias: {
-      "@renewx/core": join(__dirname, "packages/core/index.ts"),
-      "@renewx/logger": join(__dirname, "packages/logger/index.ts"),
-      "@renewx/vue3": join(__dirname, "packages/vue3/index.ts"),
+      "@renewx/core": fileURLToPath(
+        new URL("./packages/core/index.ts", import.meta.url),
+      ),
+      "@renewx/logger": fileURLToPath(
+        new URL("./packages/logger/index.ts", import.meta.url),
+      ),
+      "@renewx/vue3": fileURLToPath(
+        new URL("./packages/vue3/index.ts", import.meta.url),
+      ),
     },
   },
   test: {
+    projects: ["core", "logger", "vue3"].map((name) => ({
+      extends: true,
+      test: {
+        name,
+        environment: "node",
+        include: [`packages/${name}/tests/**/*.test.ts`],
+      },
+    })),
     coverage: {
       provider: "v8",
-      exclude: [...configDefaults.exclude, "**/types/*.ts", "**/join.ts"],
+      include: ["packages/*/src/**/*.ts"],
+      exclude: ["**/types/**", "packages/core/src/join.ts"],
+      reporter: ["text", "html", "lcov"],
     },
   },
 });

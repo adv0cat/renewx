@@ -1,8 +1,17 @@
 {
-  "files": [],
-  "references": [
-    { "path": "packages/core" },
-    { "path": "packages/logger" },
-    { "path": "packages/vue3" }
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"],
+    "paths": {
+      "@renewx/core": ["./packages/core/index.ts"],
+      "@renewx/logger": ["./packages/logger/index.ts"],
+      "@renewx/vue3": ["./packages/vue3/index.ts"]
+    }
+  },
+  "include": [
+    "packages/*/index.ts",
+    "packages/*/src/**/*.ts",
+    "packages/*/tests/**/*.ts"
   ]
 }

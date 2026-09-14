@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    // Vitest 5.0.0's config declarations reference missing @vitest/expect and MarkOptions.
+    // Keep this workaround scoped to tooling; library, tests, and consumer types stay checked.
+    "skipLibCheck": true
+  },
+  "include": ["vitest.config.ts", "tsdown.config.ts"]
+}

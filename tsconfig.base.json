@@ -2,13 +2,12 @@
   "compilerOptions": {
     "moduleResolution": "bundler",
     "target": "ES2015",
-    "module": "ES2015",
+    "module": "ESNext",
+    "lib": ["ES2015", "DOM"],
+    "types": [],
     "strict": true,
-    "declaration": true,
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
-    "forceConsistentCasingInFileNames": true,
-
-    "composite": true
+    "forceConsistentCasingInFileNames": true
   }
 }
