@@ -19,8 +19,8 @@
     "build": "tsdown --config ../../tsdown.config.ts"
   },
   "peerDependencies": {
-    "@renewx/core": ">=0.1.4",
-    "vue": ">=3.3.1"
+    "@renewx/core": ">=0.1.4 <0.4.0",
+    "vue": "^3.3.1"
   },
   "repository": {
     "type": "git",

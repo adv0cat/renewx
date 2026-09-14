@@ -16,6 +16,7 @@
   "scripts": {
     "build": "npm run build --workspaces --if-present",
     "check:packages": "node scripts/check-packages.mjs",
+    "check:peers": "node scripts/check-minimum-peers.mjs",
     "pack": "npm run build && npm run check:packages",
     "check": "npm run format:check && npm run typecheck && npm run coverage && npm run pack",
     "typecheck": "tsc --noEmit --project tsconfig.json && tsc --noEmit --project tsconfig.tools.json",
