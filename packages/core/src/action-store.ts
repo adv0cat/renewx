@@ -43,9 +43,15 @@ export const actionStore = <State, TagType extends WritableTag>(
     }
   };
 
+  // List fields explicitly to avoid object spread helpers in the ES2015 bundle.
   return {
-    ...readOnly,
+    id,
     tag: ("w" + readOnly.tag.slice(1)) as TagType,
+    get: readOnly.get,
+    unsafe: readOnly.unsafe,
+    name: readOnly.name,
+    isOff: readOnly.isOff,
+    off: readOnly.off,
     set,
     canSet,
     isValid,
