@@ -4,10 +4,13 @@
     "lib": ["ES2015", "DOM"],
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
+    "moduleDetection": "force",
+    "verbatimModuleSyntax": true,
     "strict": true,
     "skipLibCheck": false,
     "types": [],
     "noEmit": true
   },
-  "files": ["index.ts"]
+  "files": ["index.ts"],
+  "include": ["examples/**/*.ts"]
 }

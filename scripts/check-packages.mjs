@@ -15,6 +15,7 @@ import { fileURLToPath } from "node:url";
 import { parse } from "acorn";
 import { publint } from "publint";
 import { formatMessage } from "publint/utils";
+import { writeReadmeExamples } from "./readme-examples.mjs";
 
 const require = createRequire(import.meta.url);
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -45,6 +46,7 @@ try {
   cpSync(join(root, "fixtures/package-consumer"), consumer, {
     recursive: true,
   });
+  writeReadmeExamples(consumer, root, "root");
 
   const packed = JSON.parse(
     run(process.execPath, [
@@ -85,6 +87,7 @@ try {
     const directory = join(consumer, "node_modules", item.name);
     mkdirSync(directory, { recursive: true });
     run("tar", ["-xf", archive, "--strip-components=1", "-C", directory]);
+    writeReadmeExamples(consumer, directory, item.name);
     assert.equal(
       readFileSync(join(directory, "LICENSE"), "utf8"),
       readFileSync(join(root, "LICENSE"), "utf8"),
@@ -162,7 +165,9 @@ try {
       ],
       consumer,
     );
-    console.log(`Packed consumer: ${resolution} typecheck passed`);
+    console.log(
+      `Packed consumer and README examples: ${resolution} typecheck passed`,
+    );
   }
   process.stdout.write(
     run(process.execPath, [join(consumer, "runtime.mjs")], consumer),

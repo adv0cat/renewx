@@ -52,7 +52,7 @@ All TypeScript checks include dependency declarations.
 
 ```sh
 npm run pack            # Build, validate, and save all archives in artifacts/
-npm run check:packages  # Repeat archive checks after an existing build
+npm run check:packages  # Repeat archive and README checks after an existing build
 npm run check:peers     # Check minimum peers using the validated archives
 ```
 
@@ -63,6 +63,20 @@ checks licenses, source maps, and external imports. A temporary consumer then
 checks the public types with both `NodeNext` and `bundler` resolution and exercises
 the three packages together. These checks use the archives without source aliases.
 Failed archive validation removes the generated archives.
+
+### README examples
+
+`npm run check:packages` extracts examples from the root README and the README
+inside each npm archive. Write each `ts` or `typescript` block as a standalone
+module with its own imports. For `vue` blocks, use `<script setup lang="ts">`
+and a template. The Vue compiler inlines the template before type checking.
+
+The consumer checks these examples against the packed declarations in both
+resolution modes without running the examples. Each generated filename includes
+the first line of the example in its README. TypeScript blocks also retain their
+original line numbers. For Vue, diagnostic lines refer to the compiled component.
+
+### Minimum peer versions
 
 The peer check additionally needs access to the npm registry. It installs the
 following combinations into temporary directories, leaving the workspace and its
