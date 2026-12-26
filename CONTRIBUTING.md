@@ -45,11 +45,8 @@ output is bundled into one `dist/index.d.ts` per package. Unit tests use source
 aliases; the root TypeScript project checks those tests, including `expectTypeOf`
 assertions, without emitting files.
 
-`tsconfig.tools.json` checks the build and test configuration separately. Its
-`skipLibCheck` workaround is limited to external tooling declarations: Vitest
-5.0.0's config types reference missing `@vitest/expect` and `MarkOptions` types.
-Remove the workaround when the upstream declarations are fixed. The library,
-unit-test sources, and packaged-consumer declarations are checked without it.
+`tsconfig.tools.json` checks the Vitest and tsdown configuration separately.
+All TypeScript checks include dependency declarations.
 
 ## Validate distributable packages
 
