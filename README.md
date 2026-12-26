@@ -44,7 +44,8 @@ import {
   watch,
   setup,
   creator,
-  HasReadOnlyStoreWith,
+  type Freeze,
+  type HasReadOnlyStoreWith,
 } from "@renewx/core";
 
 // Define the Todo interface
@@ -58,7 +59,7 @@ interface Todo {
 interface TodoList extends HasReadOnlyStoreWith<Todo[]> {
   add: (text: string) => void;
   toggle: (id: number) => void;
-  getIncomplete: () => Todo[];
+  getIncomplete: () => Freeze<Todo[]>;
 }
 
 // Use creator to encapsulate todo list logic
@@ -68,7 +69,7 @@ const createTodoList = creator((cleaner): TodoList => {
   const add = action(
     todoList,
     (state, text: string) =>
-      state.concat({ id: Date.now(), text, completed: false }),
+      state.concat({ id: state.length + 1, text, completed: false }),
     "add",
   );
 
@@ -144,8 +145,9 @@ console.log(counter.get()); // 5
 Actions are functions that modify the state in a store. They provide a way to encapsulate state changes and make them reusable.
 
 ```typescript
-import { action } from "@renewx/core";
+import { action, store } from "@renewx/core";
 
+const counter = store(5, "COUNTER");
 const increment = action(
   counter,
   (state, amount: number) => state + amount,
@@ -161,12 +163,13 @@ console.log(counter.get()); // 8
 Adapters allow you to derive computed values from one or more stores. They automatically update when their dependent stores change.
 
 ```typescript
-import { adapter } from "@renewx/core";
+import { adapter, store } from "@renewx/core";
 
+const counter = store(1, "COUNTER");
 const isEven = adapter(counter, (count) => count % 2 === 0, "IS_EVEN");
 console.log(isEven.get()); // false
 
-increment(2);
+counter.set(2);
 console.log(isEven.get()); // true
 ```
 
@@ -175,13 +178,15 @@ console.log(isEven.get()); // true
 The `watch` function allows you to observe changes in stores or adapters and react to them.
 
 ```typescript
-import { watch } from "@renewx/core";
+import { store, watch } from "@renewx/core";
 
-watch(counter, (count) => {
+const counter = store(8, "COUNTER");
+const stop = watch(counter, (count) => {
   console.log("Counter value:", count);
-});
+}); // Counter value: 8
 
-increment(5); // Console: Counter value: 13
+counter.set(13); // Counter value: 13
+stop();
 ```
 
 ## Advanced Concepts
@@ -191,7 +196,7 @@ increment(5); // Console: Counter value: 13
 The `setup` function allows you to create reusable watch setups. This is particularly useful when you want to create a named initialization for watchers that can be easily reused and cleaned up.
 
 ```typescript
-import { Store, store, watch, setup } from "@renewx/core";
+import { type Store, store, watch, setup } from "@renewx/core";
 
 interface UserProfile {
   name: string;
@@ -249,7 +254,7 @@ import {
   watch,
   creator,
   adapter,
-  HasReadOnlyStoreWith,
+  type HasReadOnlyStoreWith,
 } from "@renewx/core";
 
 interface Stock {
@@ -304,7 +309,7 @@ const createPortfolioMonitor = creator((cleaner, portfolio: Portfolio) => {
   );
 
   return {
-    store: totalValue.readOnly,
+    store: totalValue,
   };
 });
 
@@ -401,7 +406,7 @@ RenewX allows you to create nested watchers, which can be useful for complex rea
 import { store, action, watch } from "@renewx/core";
 
 const user = store({ name: "John", isOnline: false }, "USER");
-const messages = store([], "MESSAGES");
+const messages = store<string[]>([], "MESSAGES");
 
 const setOnlineStatus = action(
   user,
@@ -555,19 +560,14 @@ import { cleaner } from "@renewx/core";
 
 const resourceCleaner = cleaner();
 
-// Adding disposables
-const unsubscribe1 = resourceCleaner.add(() =>
-  console.log("Resource 1 cleaned"),
-);
-const unsubscribe2 = resourceCleaner.add(() =>
-  console.log("Resource 2 cleaned"),
-);
+const cleanFirst = () => console.log("Resource 1 cleaned");
+const cleanSecond = () => console.log("Resource 2 cleaned");
+resourceCleaner.add(cleanFirst, cleanSecond);
 
-// Removing a specific disposable
-resourceCleaner.remove(unsubscribe1);
+// Remove the original callback without calling it.
+resourceCleaner.remove(cleanFirst);
 
-// Cleaning up all remaining resources
-resourceCleaner.off();
+resourceCleaner.off(); // Resource 2 cleaned
 ```
 
 The `cleaner` function accepts any number of disposable items. A disposable can be:
@@ -584,7 +584,7 @@ Here's an example of using `cleaner` with watchers:
 import { store, watch, cleaner } from "@renewx/core";
 
 const userStore = store({ name: "John", age: 30 }, "USER");
-const taskStore = store([], "TASKS");
+const taskStore = store<string[]>([], "TASKS");
 
 const appCleaner = cleaner();
 

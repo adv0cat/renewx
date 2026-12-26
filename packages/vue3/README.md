@@ -20,39 +20,28 @@ yarn add @renewx/vue3
 
 ### Store state
 
-Subscribe to store changes and use reactive store state
-
-> ⚠️ But remember that `useStore` returns `ShallowRef<Freeze<T>>`
-
-> ⚠️ If you're utilizing dynamically created `store` or `adapter`,
-> pass `{ withOff: true }` as the second parameter in `useStore`.
->
-> > This indicates that upon exiting the `scope`, not only will
-> > the change listener be cleared, but `store.off()` will also be invoked,
-> > ensuring proper cleanup.
+`useStore` returns a `ShallowRef<Freeze<T>>` and unsubscribes when the current Vue scope stops.
+Use `{ withOff: true }` for stores and adapters owned by the component.
+Leave it off for shared stores so other components can keep using them.
 
 ```vue
 <script setup lang="ts">
 import { store } from "@renewx/core";
 import { useStore } from "@renewx/vue3";
-import { title } from "../stores/title";
-import { user } from "../stores/user";
 
-const $title = useStore(title);
-const $user = useStore(user);
-const $isShow = useStore(store(false, "IS-SHOW"), { withOff: true });
+const user = useStore(store({ nickname: "Alice" }), { withOff: true });
+const visible = useStore(store(false), { withOff: true });
 </script>
 
 <template>
-  <h1 v-text="$title" />
-  <button v-on:click="$isShow = !$isShow">Toggle me</button>
-  <span v-if="$isShow">{{ $user.nickname }}</span>
+  <button @click="visible = !visible">Toggle profile</button>
+  <span v-if="visible">{{ user.nickname }}</span>
 </template>
 ```
 
 In `useStore`, you can pass a configuration object with the following parameters:
 
-- `withOff: boolean` – when `true`, the store is automatically removed upon component unmount in Vue 3.
+- `withOff: boolean` – when `true`, calls `store.off()` when the scope stops.
 - `stateCheck: boolean` – when `false`, state change checks are disabled.
 
 ---
