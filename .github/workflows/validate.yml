@@ -35,4 +35,3 @@ jobs:
           name: npm-packages
           path: artifacts/*.tgz
           if-no-files-found: error
-          retention-days: 7
